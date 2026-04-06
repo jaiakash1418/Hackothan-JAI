@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jai Akash A — IT Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ PRELOADER ═══ -->
+  <div id="preloader" class="preloader">
+    <div class="pl-inner">
+      <svg class="pl-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke-width="2"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke-width="2" class="pl-arc"/>
+      </svg>
+      <div class="pl-text">
+        <span id="plCount">0</span><span class="pl-pct">%</span>
+      </div>
+    </div>
+    <div class="pl-name">JAI AKASH</div>
+  </div>
+
+  <!-- ═══ BACKGROUND SYSTEM ═══ -->
+  <div class="bg-system">
+    <canvas id="auroraCanvas"></canvas>
+    <div class="noise-layer"></div>
+    <div class="mesh-grid"></div>
+  </div>
+
+  <!-- ═══ CUSTOM CURSOR ═══ -->
+  <div class="c-cursor" id="cCursor">
+    <div class="c-cursor__inner"></div>
+    <div class="c-cursor__label" id="cursorLabel"></div>
+  </div>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <header class="header" id="header">
+    <nav class="nav">
+      <a class="nav__logo" href="#hero">
+        <span class="logo-box">JA</span>
+        <span class="logo-slash">/</span>
+        <span class="logo-sub">Portfolio</span>
+      </a>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#hero"     class="nav__link" data-nav="hero">Home</a></li>
+        <li><a href="#about"    class="nav__link" data-nav="about">About</a></li>
+        <li><a href="#projects" class="nav__link" data-nav="projects">Projects</a></li>
+        <li><a href="#skills"   class="nav__link" data-nav="skills">Skills</a></li>
+        <li><a href="#contact"  class="nav__link" data-nav="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__right">
+        <!-- Theme Toggle -->
+        <div class="theme-switcher" id="themeSwitcher" role="button" aria-label="Toggle theme" tabindex="0">
+          <div class="ts__track">
+            <div class="ts__thumb"></div>
+          </div>
+          <span class="ts__icon ts__icon--dark">🌙</span>
+          <span class="ts__icon ts__icon--light">☀️</span>
+        </div>
+        <!-- Hamburger -->
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO SECTION ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero__badge anim-fade-up" style="--d:0.1s">
+      <span class="badge-dot"></span>
+      <span>Open to Internships • 2026 Batch</span>
+    </div>
+
+    <div class="hero__headline">
+      <div class="hl-row anim-fade-up" style="--d:0.2s">
+        <span class="hl-text">Jai</span>
+      </div>
+      <div class="hl-row anim-fade-up" style="--d:0.35s">
+        <span class="hl-text">Akash</span>
+        <span class="hl-dot">.</span>
+      </div>
+    </div>
+
+    <div class="hero__sub anim-fade-up" style="--d:0.5s">
+      <span class="sub-line"></span>
+      <span class="sub-text" id="heroSub">IT Developer &amp; Designer</span>
+      <span class="sub-line"></span>
+    </div>
+
+    <p class="hero__desc anim-fade-up" style="--d:0.65s">
+      Second-year <em>Information Technology</em> student at R.M.K. Engineering College,
+      crafting digital products that blend clean engineering with thoughtful design.
+    </p>
+
+    <div class="hero__actions anim-fade-up" style="--d:0.8s">
+      <a href="#projects" class="btn btn--glow" data-cursor="Projects">
+        <span>View Projects</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn btn--ghost" data-cursor="Talk">
+        <span>Say Hello</span>
+      </a>
+    </div>
+
+    <div class="hero__socials anim-fade-up" style="--d:0.95s">
+      <a href="https://www.linkedin.com/in/jai-akash-775849381/" target="_blank" rel="noopener" class="soc-btn" data-cursor="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/jaiakash1418" target="_blank" rel="noopener" class="soc-btn" data-cursor="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+
+    <!-- Floating Stats -->
+    <div class="hero__stats">
+      <div class="stat-chip anim-float" style="--fd:0s">
+        <span class="chip-num" data-count="4">0</span>
+        <span class="chip-label">Projects</span>
+      </div>
+      <div class="stat-chip anim-float" style="--fd:0.5s">
+        <span class="chip-num" data-count="7">0</span>
+        <span class="chip-label">Months Exp.</span>
+      </div>
+      <div class="stat-chip anim-float" style="--fd:1s">
+        <span class="chip-num">IT</span>
+        <span class="chip-label">Department</span>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <div class="scroll-track">
+        <div class="scroll-thumb"></div>
+      </div>
+      <span>Scroll down</span>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE BAR ═══ -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span>React</span><span class="mx-sep">✦</span>
+      <span>Node.js</span><span class="mx-sep">✦</span>
+      <span>Python</span><span class="mx-sep">✦</span>
+      <span>MongoDB</span><span class="mx-sep">✦</span>
+      <span>Git &amp; GitHub</span><span class="mx-sep">✦</span>
+      <span>UI / UX Design</span><span class="mx-sep">✦</span>
+      <span>Full Stack</span><span class="mx-sep">✦</span>
+      <span>REST APIs</span><span class="mx-sep">✦</span>
+      <span>React</span><span class="mx-sep">✦</span>
+      <span>Node.js</span><span class="mx-sep">✦</span>
+      <span>Python</span><span class="mx-sep">✦</span>
+      <span>MongoDB</span><span class="mx-sep">✦</span>
+      <span>Git &amp; GitHub</span><span class="mx-sep">✦</span>
+      <span>UI / UX Design</span><span class="mx-sep">✦</span>
+      <span>Full Stack</span><span class="mx-sep">✦</span>
+      <span>REST APIs</span><span class="mx-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT SECTION ═══ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about__grid">
+
+        <!-- Left: Visual card -->
+        <div class="about__visual reveal-left">
+          <div class="av-card">
+            <div class="av-glow"></div>
+            <div class="av-initials">JA</div>
+            <div class="av-orbits">
+              <div class="orbit orbit--1">
+                <div class="orbit-dot"></div>
+              </div>
+              <div class="orbit orbit--2">
+                <div class="orbit-dot"></div>
+              </div>
+            </div>
+            <div class="av-chip av-chip--top">
+              <span>🎓</span> R.M.K. Engineering College
+            </div>
+            <div class="av-chip av-chip--bot">
+              <span>📅</span> Graduating 2029
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="about__content reveal-right">
+          <div class="section-eyebrow">About Me</div>
+          <h2 class="section-title">The Person<br/><em>Behind the Code</em></h2>
+          <p class="about__body">
+            I'm a passionate developer from Chennai, Tamil Nadu — currently deep in my
+            second year of B.E. Information Technology at R.M.K. Engineering College
+            (Class of 2029). With <strong>7 months of hands-on experience</strong> and
+            <strong>4 completed projects</strong>, I bridge the gap between thoughtful
+            design and robust engineering.
+          </p>
+          <p class="about__body">
+            I believe great software is invisible — it just works, looks good, and gets
+            out of the way. Whether it's a web app, a data pipeline, or a pixel-perfect
+            UI, I bring the same level of care to every layer of the stack.
+          </p>
+
+          <div class="about__facts">
+            <div class="fact-row">
+              <span class="fact-key">College</span>
+              <span class="fact-val">R.M.K. Engineering College</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Dept.</span>
+              <span class="fact-val">Information Technology</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Year</span>
+              <span class="fact-val">2026 intake → Graduating 2029</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-key">Location</span>
+              <span class="fact-val">Chennai, Tamil Nadu, India</span>
+            </div>
+          </div>
+
+          <div class="about__btns">
+            <a href="https://www.linkedin.com/in/jai-akash-775849381/" target="_blank" class="btn btn--glow btn--sm">
+              Connect on LinkedIn
+            </a>
+            <a href="https://github.com/jaiakash1418" target="_blank" class="btn btn--ghost btn--sm">
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS SECTION ═══ -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="section-eyebrow">Selected Work</div>
+        <h2 class="section-title">Featured <em>Projects</em></h2>
+        <p class="section-desc">Four projects. Each one a step forward in craft, complexity, and creativity.</p>
+      </div>
+
+      <div class="projects__grid">
+
+        <article class="proj-card reveal-up" style="--ri:0" data-cursor="View">
+          <div class="proj-card__top">
+            <div class="proj-index">01</div>
+            <div class="proj-links">
+              <a href="https://github.com/jaiakash1418" target="_blank" title="Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-card__icon">⚡</div>
+          <h3 class="proj-title">Smart Task Manager</h3>
+          <p class="proj-desc">A full-stack productivity application featuring drag-and-drop task boards, real-time collaboration, deadline tracking, and analytics dashboard.</p>
+          <div class="proj-stack">
+            <span>React</span><span>Node.js</span><span>MongoDB</span><span>Socket.io</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-year">2024</span>
+            <span class="proj-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="proj-card reveal-up" style="--ri:1" data-cursor="View">
+          <div class="proj-card__top">
+            <div class="proj-index">02</div>
+            <div class="proj-links">
+              <a href="https://github.com/jaiakash1418" target="_blank" title="Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-card__icon">🤖</div>
+          <h3 class="proj-title">AI Content Classifier</h3>
+          <p class="proj-desc">Machine learning pipeline that classifies text content into categories with 92% accuracy, featuring a clean Flask API and interactive frontend dashboard.</p>
+          <div class="proj-stack">
+            <span>Python</span><span>Flask</span><span>Scikit-learn</span><span>Chart.js</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-year">2024</span>
+            <span class="proj-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="proj-card reveal-up" style="--ri:2" data-cursor="View">
+          <div class="proj-card__top">
+            <div class="proj-index">03</div>
+            <div class="proj-links">
+              <a href="https://github.com/jaiakash1418" target="_blank" title="Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-card__icon">🛒</div>
+          <h3 class="proj-title">E-Commerce Platform</h3>
+          <p class="proj-desc">Responsive e-commerce web app with product catalog, cart management, secure auth, payment integration, and admin panel for inventory control.</p>
+          <div class="proj-stack">
+            <span>Vue.js</span><span>Express</span><span>Firebase</span><span>Stripe</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-year">2025</span>
+            <span class="proj-arrow">→</span>
+          </div>
+        </article>
+
+        <article class="proj-card reveal-up" style="--ri:3" data-cursor="View">
+          <div class="proj-card__top">
+            <div class="proj-index">04</div>
+            <div class="proj-links">
+              <a href="https://github.com/jaiakash1418" target="_blank" title="Source Code">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </a>
+              <a href="#" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="proj-card__icon">📊</div>
+          <h3 class="proj-title">Data Insight Dashboard</h3>
+          <p class="proj-desc">Interactive analytics dashboard transforming raw CSV/JSON data into beautiful visualizations — bar, line, pie charts with filters and export functionality.</p>
+          <div class="proj-stack">
+            <span>JavaScript</span><span>D3.js</span><span>Tailwind</span><span>REST API</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-year">2025</span>
+            <span class="proj-arrow">→</span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="projects__cta reveal-up">
+        <a href="https://github.com/jaiakash1418" target="_blank" class="btn btn--outline" data-cursor="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Explore All on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKILLS SECTION ═══ -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="section-eyebrow">Expertise</div>
+        <h2 class="section-title">Skills &amp; <em>Tech Stack</em></h2>
+      </div>
+
+      <div class="skills__layout">
+
+        <!-- Skill tabs -->
+        <div class="skills__tabs reveal-left">
+          <button class="stab active" data-tab="frontend">Frontend</button>
+          <button class="stab" data-tab="backend">Backend</button>
+          <button class="stab" data-tab="tools">Tools &amp; Others</button>
+        </div>
+
+        <div class="skills__panels reveal-right">
+
+          <!-- Frontend -->
+          <div class="spanel active" id="tab-frontend">
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">HTML &amp; CSS</span>
+                <span class="si-pct">92%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">JavaScript (ES6+)</span>
+                <span class="si-pct">84%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="84"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">React.js</span>
+                <span class="si-pct">78%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="78"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">Vue.js</span>
+                <span class="si-pct">65%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="65"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">Tailwind CSS</span>
+                <span class="si-pct">88%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="88"></div></div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="spanel" id="tab-backend">
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">Node.js &amp; Express</span>
+                <span class="si-pct">74%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="74"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">Python</span>
+                <span class="si-pct">80%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">MongoDB</span>
+                <span class="si-pct">70%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="70"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">SQL / MySQL</span>
+                <span class="si-pct">68%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="68"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="si-top">
+                <span class="si-name">REST APIs</span>
+                <span class="si-pct">82%</span>
+              </div>
+              <div class="si-bar"><div class="si-fill" data-w="82"></div></div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="spanel" id="tab-tools">
+            <div class="tools-cloud">
+              <span class="tool-tag">Git</span>
+              <span class="tool-tag">GitHub</span>
+              <span class="tool-tag">VS Code</span>
+              <span class="tool-tag">Figma</span>
+              <span class="tool-tag">Firebase</span>
+              <span class="tool-tag">Docker</span>
+              <span class="tool-tag">Linux CLI</span>
+              <span class="tool-tag">Postman</span>
+              <span class="tool-tag">Vercel</span>
+              <span class="tool-tag">Netlify</span>
+              <span class="tool-tag">Jira</span>
+              <span class="tool-tag">Agile</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EXPERIENCE TIMELINE ═══ -->
+  <section class="section timeline" id="experience">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="section-eyebrow">Journey</div>
+        <h2 class="section-title">7 Months of <em>Experience</em></h2>
+      </div>
+
+      <div class="tl-track">
+        <div class="tl-line"></div>
+
+        <div class="tl-item reveal-up" style="--ri:0">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date">Jan 2025 – Present</span>
+            <h4>Full-Stack Developer Intern</h4>
+            <p>Working on production-level web applications, contributing to frontend architecture, REST API design, and database optimization. Mentored by senior engineers.</p>
+            <div class="tl-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal-up" style="--ri:1">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date">Sep 2024 – Dec 2024</span>
+            <h4>Freelance Web Developer</h4>
+            <p>Designed and built responsive websites and landing pages for local businesses. Delivered 3 client projects on time with 100% satisfaction rate.</p>
+            <div class="tl-tags"><span>HTML/CSS</span><span>JavaScript</span><span>Figma</span></div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal-up" style="--ri:2">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-date">Aug 2026</span>
+            <h4>Joined R.M.K. Engineering College</h4>
+            <p>Started Bachelor of Engineering in Information Technology. Immediately dove into web development, open-source contributions, and project-based learning.</p>
+            <div class="tl-tags"><span>IT Student</span><span>B.E.</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT SECTION ═══ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Let's <em>Build Together</em></h2>
+        <p class="section-desc">Open to internships, freelance gigs, collaborations, or just a friendly chat about tech.</p>
+      </div>
+
+      <div class="contact__grid">
+
+        <div class="contact__left reveal-left">
+          <a href="https://www.linkedin.com/in/jai-akash-775849381/" target="_blank" class="contact-card" data-cursor="LinkedIn">
+            <div class="cc-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div class="cc-info">
+              <strong>LinkedIn</strong>
+              <span>jai-akash-775849381</span>
+            </div>
+            <span class="cc-arrow">↗</span>
+          </a>
+
+          <a href="https://github.com/jaiakash1418" target="_blank" class="contact-card" data-cursor="GitHub">
+            <div class="cc-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </div>
+            <div class="cc-info">
+              <strong>GitHub</strong>
+              <span>jaiakash1418</span>
+            </div>
+            <span class="cc-arrow">↗</span>
+          </a>
+
+          <div class="contact-note">
+            <span class="cn-pulse"></span>
+            Currently available for internship opportunities
+          </div>
+        </div>
+
+        <div class="contact__right reveal-right">
+          <form class="cform" id="contactForm" novalidate>
+            <div class="cform__group">
+              <label for="cfName">Name</label>
+              <div class="cform__field">
+                <input type="text" id="cfName" placeholder="Your full name" required />
+              </div>
+            </div>
+            <div class="cform__group">
+              <label for="cfEmail">Email</label>
+              <div class="cform__field">
+                <input type="email" id="cfEmail" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="cform__group">
+              <label for="cfSubject">Subject</label>
+              <div class="cform__field">
+                <input type="text" id="cfSubject" placeholder="What's this about?" />
+              </div>
+            </div>
+            <div class="cform__group">
+              <label for="cfMsg">Message</label>
+              <div class="cform__field">
+                <textarea id="cfMsg" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--glow btn--full" id="cfSubmit">
+              <span id="cfBtnText">Send Message</span>
+              <svg id="cfBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="logo-box">JA</span>
+          <div>
+            <strong>Jai Akash A</strong>
+            <span>IT Developer · R.M.K. Engineering College</span>
+          </div>
+        </div>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/jai-akash-775849381/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/jaiakash1418" target="_blank">GitHub</a>
+          <a href="#hero">Back to Top ↑</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Jai Akash A. Designed &amp; built with passion.</span>
+        <span>B.E. IT · Graduating 2029</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
